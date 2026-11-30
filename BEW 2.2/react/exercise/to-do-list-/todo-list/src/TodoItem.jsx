@@ -1,8 +1,23 @@
-export default function TodoItem({ label, isCompleted }) {
+export default function TodoItem({
+  id,
+  label,
+  isCompleted,
+  toggleIsCompletedFromTodoItem,
+  deleteTodoFromTodoItem,
+}) {
+  const handleCheckboxClick = () => {
+    toggleIsCompletedFromTodoItem(id);
+  };
+
+  const handleDeleteClick = () => {
+    deleteTodoFromTodoItem(id);
+  };
+
   return (
     <li className="list-group-item d-flex justify-content-between align-items-center">
       <div>
         <button
+          onClick={handleCheckboxClick}
           className={`btn btn-sm btn-${isCompleted ? "success" : "light"}`}
         >
           <i className={`bi bi${isCompleted ? "-check" : ""}-square`}></i>
@@ -14,14 +29,10 @@ export default function TodoItem({ label, isCompleted }) {
         </span>
       </div>
       <div>
-        <button className="btn btn-sm btn-danger">
+        <button onClick={handleDeleteClick} className="btn btn-sm btn-danger">
           <i className="bi bi-trash"></i>
         </button>
       </div>
     </li>
   );
 }
-
-//  use {} when want use ``
-//js: isCompleted ? "success" : "light" (ternary operator)
-// {`bi bi${isCompleted ? "-check" : ""}-square`} ---- when is false  -> skip check to empty + square
