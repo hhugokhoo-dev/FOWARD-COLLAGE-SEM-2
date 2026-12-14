@@ -55,12 +55,12 @@ const updateBlogById = async () => {
 }
 updateBlogById()
 
+
+
 const deleteBlog = async () =>{
   const article = await Blog.findByIdAndDelete ("6b1a173f05c54e38a0d172ee")
   console.log(article)
 }
-
-
 
 const deleteManyBlog = async () =>{
 const deletedBlogs = await Blog.deleteMany({title:"Awesome Post!"})
