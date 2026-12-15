@@ -56,18 +56,30 @@ res.json(await Show.find )
 
 // Combination
 exports.getShows = async (req, res) => {
-    const { genre, rating, premiere_year} = req.query
+    const { genre, rating, premiere_year, rating_symbol = 1, premiere_year_symbol = 1 } = req.query
 
     const requestQuery = {}
     if (genre !== undefined) requestQuery.genre = genre
-    if (rating !== undefined) requestQuery.rating = {$gte: rating}
-    if (premiere_year !== undefined) requestQuery.premiere_year = {$gte: premiere_year}
 
-    const shows = await Show.find (requestQuery)
+    if (rating !== undefined) {
+        if (rating_symbol == 1) {
+            requestQuery.rating = { $gte: rating }
+        } else {
+            requestQuery.rating = { $lte: rating }
+        }
+    }  
+
+    if (premiere_year !== undefined) {
+        if (premiere_year_symbol == 1) {
+            requestQuery.premiere_year = { $gte: premiere_year }
+        } else {
+            requestQuery.premiere_year = { $lte: premiere_year }
+        }
+    }   
+
+    const shows = await Show.find(requestQuery)
     res.json(shows)
-
 }
-
 exports.getShowbyId= async (req, res) =>{
     res.json(await Show.findById(req.params.id))
 }
@@ -94,4 +106,3 @@ exports.getShowbyId= async (req, res) =>{
 //     const shows = await Show.find ({premiere_year:{$gte:minYear}})
 //     res.json(shows)
 //     // res.json(await Show.find ({rating:{$gte: req.query.rating}}))
-// }
