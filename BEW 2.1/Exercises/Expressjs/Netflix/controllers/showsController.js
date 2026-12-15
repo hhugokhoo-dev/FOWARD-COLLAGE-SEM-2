@@ -30,14 +30,68 @@ exports.updateShow = async (req, res) =>{
 exports.deleteShow = async (req,res) =>{
 const showId = req.params.id
 const show = await Show.findByIdAndDelete(showId)
-
-
-    if (show ===     null) return res.status(404).json({ message: "Show not found" })
+const response ={ message: "Show deleted", deletedShow:show,
+     existingShows: existingShows}
+    // if (show ===     null) return res.status(404).json({ message: "Show not found" })
         // same anot   nothing
+    // res.json({ message: "Show deleted" })
+    res.json(response)
 
-    res.json({ message: "Show deleted" })
+}
+// add the new set of data after deletion
+
+exports.addShowAfterDelete = async (req,res) => {
+  const newShow = new Show (req.body)
+   await newShow.save()
+    res.json (newShow)
+
+}
+
+exports.getAllshow = async (req,res) =>{
+// const allShows = await Show.find()
+res.json(await Show.find )
 
 }
 
 
+// Combination
+exports.getShows = async (req, res) => {
+    const { genre, rating, premiere_year} = req.query
 
+    const requestQuery = {}
+    if (genre !== undefined) requestQuery.genre = genre
+    if (rating !== undefined) requestQuery.rating = {$gte: rating}
+    if (premiere_year !== undefined) requestQuery.premiere_year = {$gte: premiere_year}
+
+    const shows = await Show.find (requestQuery)
+    res.json(shows)
+
+}
+
+exports.getShowbyId= async (req, res) =>{
+    res.json(await Show.findById(req.params.id))
+}
+
+
+
+// Seperate
+
+// exports.getShowbyGenre= async (req, res) =>{
+//     const genre = req.query.genre
+//     res.json(await Show.find({genre: genre}))
+// }
+
+
+// exports.getShowbyMinimumRating= async (req, res) =>{
+//     const minRating = req.query.rating
+//     const shows = await Show.find ({rating:{$gte:minRating}})
+//     res.json(shows)
+//     // res.json(await Show.find ({rating:{$gte: req.query.rating}}))
+// }
+
+// exports.getShowbyMinPremiereYear= async (req, res) =>{
+//     const minYear = req.query.premiere_year
+//     const shows = await Show.find ({premiere_year:{$gte:minYear}})
+//     res.json(shows)
+//     // res.json(await Show.find ({rating:{$gte: req.query.rating}}))
+// }
