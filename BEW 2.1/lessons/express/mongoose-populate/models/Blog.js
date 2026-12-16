@@ -1,22 +1,34 @@
 const {Schema, model} = require("mongoose")
 
 
-const CommentSchema =new Schema({
-    user:String,
-    content:String,
-    votes:Number
-})
-
 const BlogSchema =new Schema({
     title:String,
-    author:String,
+    author:{
+    type:String,
+required:true
+},
     content:String,
-    comments:[CommentSchema]
+    comments:[{
+        type:Schema.Types.ObjectId,
+        ref: "Comment",
+
+    }]
 })
 
 
+BlogSchema.pre("save",function(next){
+    console.log("A new blog post is ABOUT to  be saved")
+    next()
+})
+// before 
 
-const Comment = model ("Comment", CommentSchema)
+BlogSchema.post("save",function(next){
+    console.log("A new blog post HAS BEEN saved")
+    next()
+})
+// after  - cannot change after save 
+
+
 const Blog = model ("Blog", BlogSchema)
 
 module.exports = Blog
