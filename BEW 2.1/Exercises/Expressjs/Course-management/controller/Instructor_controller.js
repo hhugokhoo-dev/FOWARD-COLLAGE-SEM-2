@@ -37,7 +37,7 @@ const response ={ message: "Instructor deleted", deletedInstructor:deletedInstru
 
 exports.getInstructor = async (req,res) =>{
 // const allShows = await Show.find()
-res.json(await Instructor.find )
+  res.json(await Instructor.find())
 
 }
 
