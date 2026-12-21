@@ -7,6 +7,7 @@ title:{
 },
 instructor:{
     type: Schema.Types.ObjectId,
+    ref:"Instructor",
     required:true
 },
 startDate: Date,
