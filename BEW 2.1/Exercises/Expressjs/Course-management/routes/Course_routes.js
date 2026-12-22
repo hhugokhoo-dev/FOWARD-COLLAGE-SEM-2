@@ -8,7 +8,7 @@ router.use(express.json())
 
 
 
-router.get("/", Course_controller.getCourse)
+router.get("/", Course_controller.getCourses)
 
 router.get("/:id",Course_controller.getCourseById )
 
