@@ -30,6 +30,8 @@ exports.updateShow = async (req, res) =>{
 exports.deleteShow = async (req,res) =>{
 const showId = req.params.id
 const show = await Show.findByIdAndDelete(showId)
+const existingShows = await Show.find() 
+
 const response ={ message: "Show deleted", deletedShow:show,
      existingShows: existingShows}
     // if (show ===     null) return res.status(404).json({ message: "Show not found" })
