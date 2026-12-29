@@ -1,6 +1,7 @@
 const mongoose = require("mongoose")
 const Venue = require("./models/Venue")
 const Event = require("./models/Event")
+const User = require("./models/User")
 require("dotenv").config()
 
 // Sample data. Every run clears the old data first.
@@ -11,6 +12,13 @@ const venues = [
     { name: "Seaside Amphitheatre", address: "3 Jalan Batu Ferringhi", city: "Batu Ferringhi", capacity: 500 },
     { name: "Mainland Expo Centre", address: "100 Jalan Bagan Luar", city: "Butterworth", capacity: 1000 }
 ]
+
+const users = [
+    { name: "Admin", email: "admin@example.com", password: "admin123", role: "admin" },
+    { name: "Aisha Rahman", email: "aisha@example.com", password: "password123", role: "user" },
+    { name: "Ben Tan", email: "ben@example.com", password: "password123", role: "user" }
+]
+
 
 // PASTE 1: new data goes above this line
 
@@ -39,6 +47,11 @@ mongoose
         await Venue.deleteMany({})
         const newVenues = await Venue.insertMany(venues)
         console.log(`Seeded ${newVenues.length} venues`)
+
+                // Day 3 - Users (create() runs your pre("save") hook, so the passwords get hashed)
+        await User.deleteMany({})
+        const newUsers = await User.create(users)
+        console.log(`Seeded ${newUsers.length} users`)
 
         // Day 2 - Events
         await Event.deleteMany({})
