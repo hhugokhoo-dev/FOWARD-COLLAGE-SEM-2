@@ -1,0 +1,24 @@
+info:
+  name: Create venue - 401 no token
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:3000/venues
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Test Hall",
+          "address": "1 Test Road",
+          "city": "George Town",
+          "capacity": 200
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

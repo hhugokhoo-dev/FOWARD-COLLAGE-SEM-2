@@ -1,0 +1,24 @@
+info:
+  name: Update booking
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: http://localhost:3000/bookings/6b348ee50e801d4250be71cf
+  body:
+    type: json
+    data: |-
+      {
+        "tickets": 10
+      }
+  auth:
+    type: bearer
+    token: "{{benToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

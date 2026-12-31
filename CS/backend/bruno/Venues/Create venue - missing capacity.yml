@@ -1,0 +1,26 @@
+info:
+  name: Create venue - missing capacity
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: http://localhost:3000/venues
+  body:
+    type: json
+    data: |
+      {
+          "name": "No Capacity Hall",
+          "address": "2 Test Road",
+          "city": "George Town"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

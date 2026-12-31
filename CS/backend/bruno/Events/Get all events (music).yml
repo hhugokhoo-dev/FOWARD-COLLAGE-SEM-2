@@ -1,0 +1,24 @@
+info:
+  name: Get all events (music)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:3000/events?venue=6b346b1afd6cd86953cbe671
+  params:
+    - name: venue
+      value: 6b346b1afd6cd86953cbe671
+      type: query
+    - name: category
+      value: Music
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

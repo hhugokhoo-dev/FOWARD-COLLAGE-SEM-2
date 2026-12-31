@@ -1,0 +1,16 @@
+info:
+  name: Get venue by id
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:3000/6b2cf048d49003dde419e6b7
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

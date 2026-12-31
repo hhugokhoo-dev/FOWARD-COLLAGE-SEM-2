@@ -1,0 +1,18 @@
+info:
+  name: Delete booking
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: http://localhost:3000/bookings/6b348ee50e801d4250be71cf
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

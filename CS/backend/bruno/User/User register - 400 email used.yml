@@ -1,0 +1,29 @@
+info:
+  name: User register - 400 email used
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:3000/user/register
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Test User",
+          "email": "admin@example.com",
+          "password": "admin123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("benToken", res.body.token)
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

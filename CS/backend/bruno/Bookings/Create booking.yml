@@ -1,0 +1,25 @@
+info:
+  name: Create booking
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: http://localhost:3000/bookings
+  body:
+    type: json
+    data: |
+      {
+        "event": "6b346b1afd6cd86953cbe675",
+        "tickets": 2
+      }
+  auth:
+    type: bearer
+    token: "{{benToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,27 @@
+info:
+  name: Create venue - 403 not admin
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: http://localhost:3000/venues
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Test Hall",
+          "address": "1 Test Road",
+          "city": "George Town",
+          "capacity": 200
+      }
+  auth:
+    type: bearer
+    token: "{{aishaToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
